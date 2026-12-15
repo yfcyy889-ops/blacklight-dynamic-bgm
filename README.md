@@ -2,12 +2,10 @@
 
 > 面向《黑光进化（Blacklight: Ascension）》的一体化动态配乐附属 Mod 套件：直接放入 `mods/` 与黑光 8.0 并排启用的**单文件一体化客户端动态 BGM Mod（`Blacklight-Dynamic-Music-Addon-1.0.0.jar`，已内置动态切歌引擎 + 8 槽位暗黑工业风 CC0 原创配乐，零资源包开箱即响）**，同时仍完全支持外挂自定义资源包无缝覆盖，并提供一键规范化打包脚本。
 
----
-
 ## 一、动态配乐简介与使用指南
 
 ### 1. 设计思路与核心特性
-1. **音频与主 Mod 解耦**：动态切歌逻辑位于黑光主 Mod 内，音频资源独立放置在外部资源包中，避免主 Mod 安装包体积膨胀。
+1. **音频与主 Mod 解耦**：动态切歌逻辑位于黑光主 Mod / 附属 Mod 内，音频资源独立放置在外部资源包中，避免主 Mod 安装包体积膨胀。
 2. **热加载与安全回退**：在 Minecraft **选项 → 资源包** 中随时启用、切换或关闭，无需重启游戏；未挂载配乐包时自动静音回退至原版音乐，无报错。
 3. **8 种战局平滑切换与精准防误触发**：
    - 标题主菜单即可播放专属主题曲，进入存档后通过 Crossfade 平滑过渡至城市巡航；
@@ -32,8 +30,6 @@
    （Windows 用户也可直接双击 `pack_custom_bgm.bat`。）
 4. 脚本会自动完成：跳过超长合集视频与重复曲目 → 多线程转码为 MC 原生流式立体声 Ogg Vorbis（`44.1 kHz`）→ 统一响度至广播级 `-15 LUFS`（避免切歌忽大忽小）→ 生成标准 `pack.mcmeta` 与 `sounds.json` → 用 `verify_pack.py` 逐轨校验。
 
----
-
 ## 二、动态配乐协议与技术规格（Technical Specification）
 
 > **架构速览（Technical Summary）**：本仓库交付三类完全解耦的资产——(1) 独立客户端 NeoForge 1.21.1 附属 Mod（`addon/`，`modId="blacklight_music"`，包名 `io.blacklight.music`，与主 Mod `com.codex.blacklight.*` 零 JPMS 分裂包冲突）；(2) 标准外部音乐资源包（`pack_format: 34`，`supported_formats: [15, 48]`，命名空间 `blacklight`）；(3) 离线程序化合成器、自定义音频规范化打包器与自动化回归测试套件。附属 Mod 注册 `blacklight:music.*` 8 个空 `SoundEvent` 槽位并与外部资源包通过 `sounds.json` 协议契约对接。
@@ -57,7 +53,7 @@ blacklight-dynamic-bgm/
 ├── verify_pack.py                  # 资源包成品全检器（ZIP/JSON/SoundEvent/Ogg 流头逐轨验证）
 ├── test_packer.py                  # 自动化回归测试（防误匹配 + 24 条分类映射 + 子目录共享 Boss 端到端测试）
 ├── pack_custom_bgm.bat             # Windows 本地快捷打包入口（默认读 input_ost/）
-├── input_ost/.gitkeep              # 本地音频放置目录（已被 .gitignore 屏蔽，防误提交版权文件）
+├── input_ost/.gitkeep              # 本地音频放置目录
 └── LICENSE                         # 工具代码 GPL-3.0-only；程序合成占位音频 CC0-1.0
 ```
 
@@ -120,10 +116,8 @@ python generate_placeholder_pack.py --output output/Blacklight-DarkIndustrial-Pl
   - 独立封装的 `Blacklight-Dynamic-Music-Addon-1.0.0.jar` 已完成 L1 单测/字节码链接与 L2 确定性打包校验，尚未在真机黑光 8.0 图形客户端中完成完整 8 情境实听（L4 实机听感验收待装入客户端核验）；
   - 若未来黑光主仓库本身直接合入了动态配乐引擎，则勿再同时勾选本独立附属 Mod，避免重复注册同命名空间 `SoundEvent`。
 
----
-
 ## 三、许可与版权声明
 
 - 本仓库中的 Python 脚本、测试与 JSON 映射配置采用 **GPL-3.0-only** 许可，见 [LICENSE](LICENSE)。
 - `dist/Blacklight-DarkIndustrial-Placeholder-BGM.zip` 中的 8 首原创程序合成暗黑工业曲目（由 `generate_placeholder_pack.py` 生成）采用 **CC0-1.0（公有领域贡献）** 发布，可随《黑光进化》自由分发、修改或二次混音。
-- 本仓库的 `build_ost_pack.py` 与 `prototype1_track_map.json` 仅为**通用本地音频格式转换与自动归类工具**；任何用户使用该工具打包个人本地音频时，须自行确保拥有对应音频的合法使用权限，且不得将受商业版权保护的音频上传至公开仓库或对外分发。
+- 本仓库的 `build_ost_pack.py` 与 `prototype1_track_map.json` 仅为**通用本地音频格式转换与自动归类工具**；任何用户使用该工具打包个人本地音频时，须自行确保拥有对应音频的合法使用权限。

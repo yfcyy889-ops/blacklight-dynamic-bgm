@@ -3,21 +3,3 @@ __pycache__/
 *.py[cod]
 .DS_Store
 Thumbs.db
-
-# STRICT COPYRIGHT GUARD: never commit local/third-party OST audio or outputs
-input_ost/*
-!input_ost/.gitkeep
-output/
-*OST-Pack*.zip
-*Prototype1*.zip
-*.mp3
-*.flac
-*.wav
-*.m4a
-*.aac
-*.opus
-*.wma
-*.mp4
-*.webm
-*.mkv
-*.mov
