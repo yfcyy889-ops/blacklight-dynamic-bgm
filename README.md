@@ -1,10 +1,10 @@
 # Blacklight: Dynamic BGM & Soundtrack Pack Toolkit（《黑光进化》动态配乐资源包与打包工具）
 
-> **一句话看懂这是什么**：专为《黑光进化（Blacklight: Ascension）》**8 情境动态配乐引擎（`BlacklightMusicDirector`）**打造的独立音乐资源包与打包工具仓库——内含开箱即用的 **8 槽位暗黑工业风原创配乐包**（放进 `resourcepacks/` 立刻能听），并内置支持 **《虐杀原形 1》21 首曲目自动归类** 与任意自定义音频的一键规范化打包脚本。
+> 专为《黑光进化（Blacklight: Ascension）》**8 情境动态配乐引擎（`BlacklightMusicDirector`）**打造的独立音乐资源包与打包工具仓库——内含开箱即用的 **8 槽位暗黑工业风原创配乐包**（放进 `resourcepacks/` 立刻能听），并内置支持 **《虐杀原形 1》21 首曲目自动归类** 与任意自定义音频的一键规范化打包脚本。
 
 ---
 
-## 一、给玩家与主创的简明说明（人话版）
+## 一、动态配乐介绍与使用指南
 
 ### 1. 为什么要把 BGM 拆成独立资源包，而不是直接塞进黑光 Mod？
 1. **保持 Mod 本身轻快**：黑光主 Mod 的安装包体积有严格上限；把动态切歌程序留在 Mod 里、把音频留在外部资源包，主 Mod 不会因为塞几十 MB 音乐而臃肿。
@@ -35,9 +35,9 @@
 
 ---
 
-## 二、给开发者与 AI 审阅助手的技术规格（Technical Specification）
+## 二、动态配乐协议与技术规格（Technical Specification）
 
-> **AI Agent Quick Context**：本仓库交付两类完全解耦的资产——(1) 面向 `BlacklightMusicDirector` 的标准外部音乐资源包（`pack_format: 34`，`supported_formats: [15, 48]`，命名空间 `blacklight`）；(2) 离线程序化合成器、自定义音频规范化打包器与自动化回归测试套件。**Mod 侧的 Java 播放状态机（13 文件，位于黑光主仓独立分支 `feat/blacklight-music-director`）不放入本仓库**，二者仅通过下方的 8 槽位 `SoundEvent` 协议契约对接。
+> **架构速览（Technical Summary）**：本仓库交付两类完全解耦的资产——(1) 面向 `BlacklightMusicDirector` 的标准外部音乐资源包（`pack_format: 34`，`supported_formats: [15, 48]`，命名空间 `blacklight`）；(2) 离线程序化合成器、自定义音频规范化打包器与自动化回归测试套件。**Mod 侧的 Java 播放状态机（13 文件，位于黑光主仓独立分支 `feat/blacklight-music-director`）不放入本仓库**，二者仅通过下方的 8 槽位 `SoundEvent` 协议契约对接。
 
 ### 1. 仓库结构
 
@@ -106,7 +106,7 @@ python verify_pack.py dist/Blacklight-DarkIndustrial-Placeholder-BGM.zip
 python generate_placeholder_pack.py --output output/Blacklight-DarkIndustrial-Placeholder-BGM.zip
 ```
 
-### 4. 已验证范围与已知边界（诚实披露）
+### 4. 验证范围与已知边界
 - **已验证**：
   - `test_packer.py` 全部回归通过（6 项防误匹配 + 24 条曲目映射 + 子目录共享 Boss 端到端）；
   - `verify_pack.py` 对 `dist/Blacklight-DarkIndustrial-Placeholder-BGM.zip` 的 `pack.mcmeta`、`sounds.json`、8/8 槽位覆盖与 Vorbis 流头校验全部通过；
