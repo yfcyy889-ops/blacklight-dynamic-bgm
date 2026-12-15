@@ -1,8 +1,6 @@
 # Blacklight: Dynamic BGM & Soundtrack Pack Toolkit（《黑光进化》动态配乐资源包与打包工具）
 
-> **一句话看懂这是什么**：专为《黑光进化（Blacklight: Ascension）》**8 情境动态配乐引擎（`BlacklightMusicDirector`）**打造的独立音乐资源包仓库——内含**100% 原创/免版权暗黑工业风 8 槽位现成配乐包**（解压都不用，放进 `resourcepacks/` 立刻能听），同时提供一键脚本，方便玩家把**自己合法拥有的本地音乐**自动规范化打包成同格式动态配乐包。
-
-> ⚠️ **严格版权声明**：本仓库**绝对不包含、也不分发任何第三方商业游戏原声（OST）音频文件**。仓库内附带的 `Blacklight-DarkIndustrial-Placeholder-BGM.zip`（4.24 MiB / 4,450,654 B）全部由仓库内的开源 Python 合成器（`generate_placeholder_pack.py`）从零程序合成，无任何版权风险。
+> **一句话看懂这是什么**：专为《黑光进化（Blacklight: Ascension）》**8 情境动态配乐引擎（`BlacklightMusicDirector`）**打造的独立音乐资源包与打包工具仓库——内含开箱即用的 **8 槽位暗黑工业风原创配乐包**（放进 `resourcepacks/` 立刻能听），并内置支持 **《虐杀原形 1》21 首曲目自动归类** 与任意自定义音频的一键规范化打包脚本。
 
 ---
 
