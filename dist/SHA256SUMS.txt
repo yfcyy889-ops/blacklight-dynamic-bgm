@@ -1,2 +1,2 @@
-3cf0a0c11b453980748f66b3420e2090f6c5552c9fe8856bed02926b8de975ef  Blacklight-Dynamic-Music-Addon-1.0.0.jar
+83c8bcea61dd76834a7e57d8bedee1d31f39cc9dd28437bde9bcca6a1137f65e  Blacklight-Dynamic-Music-Addon-1.0.0.jar
 674becb56d7cd0963688a45061925d3bcf4c1cd2e06082107f35eb763fdae99d  Blacklight-DarkIndustrial-Placeholder-BGM.zip

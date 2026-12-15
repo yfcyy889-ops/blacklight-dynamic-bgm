@@ -1,6 +1,6 @@
 # Blacklight: Dynamic BGM & Soundtrack Pack Toolkit（《黑光进化》动态配乐资源包与打包工具）
 
-> 面向《黑光进化（Blacklight: Ascension）》的独立动态配乐套件：包含可直接放入 `mods/` 与黑光 8.0 并排启用的**独立客户端动态切歌附属 Mod（`Blacklight-Dynamic-Music-Addon-1.0.0.jar`）**、开箱即用的 **8 槽位暗黑工业风原创资源包**（放入 `resourcepacks/` 即可启用），以及支持自定义音频与《虐杀原形 1》21 首曲目自动归类的一键规范化打包脚本。
+> 面向《黑光进化（Blacklight: Ascension）》的一体化动态配乐附属 Mod 套件：直接放入 `mods/` 与黑光 8.0 并排启用的**单文件一体化客户端动态 BGM Mod（`Blacklight-Dynamic-Music-Addon-1.0.0.jar`，已内置动态切歌引擎 + 8 槽位暗黑工业风 CC0 原创配乐，零资源包开箱即响）**，同时仍完全支持外挂自定义资源包无缝覆盖，并提供一键规范化打包脚本。
 
 ---
 
@@ -15,11 +15,11 @@
    - **精准防误触发过滤**：自动排除玩家驯化的活体九头蛇、友方收编巢群与未通缉巡逻军方，避免错误触发追猎或 Boss 曲；
    - **节奏控制与唱片机让路**：日常探索曲之间默认保留 5 秒间隔，战斗/追猎/Boss 保持 0 间隔连贯衔接；播放 Minecraft 唱片机时自动淡出让路，结束后平滑恢复。
 
-### 2. 安装与启用（PCL 启动器适用）
+### 2. 安装与启用（PCL 启动器适用，单文件开箱即用）
 
-1. **启用切歌引擎 Mod（`mods/`）**：从本仓库 `dist/`（或 Releases）下载 **`Blacklight-Dynamic-Music-Addon-1.0.0.jar`**（`51 KB`，纯客户端代码，兼容 Minecraft `1.21.1` / NeoForge `21.1.244+` 与黑光 `1.1-test.11` 至 `1.2.0` / 8.0），放入实例的 `mods/` 目录并在 PCL 的 Mod 管理中与黑光主 Mod **并排勾选**。
-2. **启用音乐资源包（`resourcepacks/`）**：从 `dist/`（或 Releases）下载 **`Blacklight-DarkIndustrial-Placeholder-BGM.zip`**（`4.24 MiB`，原创暗黑工业风，8/8 情境全覆盖），放入实例的 `resourcepacks/` 目录（不要放进 `mods/`）。
-3. 进游戏打开 **选项 → 资源包** 启用该资源包；输入 **`/blacklightmusic ui`** 打开可视化配乐控制台，确认顶部显示 **`8/8`**，即可一键试听 8 种情境、调节音量/淡入淡出/曲间间隔，或切回「自动动态切曲」。
+1. **直接放入 `mods/`（仅需 1 个文件）**：从本仓库 `dist/`（或 Releases）下载 **`Blacklight-Dynamic-Music-Addon-1.0.0.jar`**（`~4.29 MiB`，已融合客户端动态切歌引擎 + 8/8 槽位 CC0 原创暗黑工业风配乐，兼容 Minecraft `1.21.1` / NeoForge `21.1.244+` 与黑光 `1.1-test.11` 至 `1.2.0` / 8.0），放入实例的 `mods/` 目录并在 PCL 的 Mod 管理中与黑光主 Mod **并排勾选**即可直接出声，**无需再单独放资源包**。
+2. **游戏内控制**：进游戏输入 **`/blacklightmusic ui`** 打开可视化配乐控制台，确认顶部显示 **`8/8`**，即可一键试听 8 种情境、调节音量/淡入淡出/曲间间隔，或切回「自动动态切曲」。
+3. **（可选）外挂自定义歌单覆盖**：如需更换为自定义本地音乐包（见下方第 3 节），把生成的 `.zip` 放入 `resourcepacks/` 并在 **选项 → 资源包** 中启用，即可自动覆盖 JAR 内置的默认原创配乐（无需改动 Mod JAR）。
 
 ### 3. 自定义本地音频打包指南
 如需将个人原创配乐或本地已拥有的音频打包为同格式资源包（支持 `.mp3 / .flac / .wav / .ogg / .m4a / .opus / .mp4 / .webm`）：
@@ -48,8 +48,8 @@ blacklight-dynamic-bgm/
 │   ├── src/test/java/io/blacklight/music/  # BlacklightMusicDirectorTest（含黑光 8.0 反射绑定与命名空间校验）
 │   └── build.py                    # 可移植 Java 21 编译、测试与打包脚本
 ├── dist/
-│   ├── Blacklight-Dynamic-Music-Addon-1.0.0.jar        # 51 KB 客户端动态切歌附属 Mod（放 mods/，兼容黑光 8.0）
-│   ├── Blacklight-DarkIndustrial-Placeholder-BGM.zip   # 4.24 MiB 100% 原创程序合成 8/8 槽位成品资源包（放 resourcepacks/）
+│   ├── Blacklight-Dynamic-Music-Addon-1.0.0.jar        # ~4.29 MiB 单文件一体化动态 BGM Mod（放 mods/ 开箱即响，内置切歌引擎 + 8/8 CC0 原创配乐）
+│   ├── Blacklight-DarkIndustrial-Placeholder-BGM.zip   # 4.24 MiB 独立纯资源包版（可选外挂/离线校验对照）
 │   └── SHA256SUMS.txt                                  # SHA-256 校验清单
 ├── generate_placeholder_pack.py    # 零版权纯 NumPy + FFmpeg 程序合成器（可完全离线复现 dist 成品）
 ├── build_ost_pack.py               # 本地自有音频一键规范化打包器（EBU R128 -15 LUFS / 44.1kHz Ogg）
