@@ -1,6 +1,6 @@
 # Blacklight: Dynamic BGM & Soundtrack Pack Toolkit（《黑光进化》动态配乐资源包与打包工具）
 
-> 面向《黑光进化（Blacklight: Ascension）》**8 情境动态配乐引擎（`BlacklightMusicDirector`）**的独立音频资源包与打包工具仓库：内置开箱即用的 **8 槽位暗黑工业风原创配乐包**（放入 `resourcepacks/` 即可启用），并提供支持 **《虐杀原形 1》21 首曲目自动归类** 与自定义音频的一键规范化打包脚本。
+> 面向《黑光进化（Blacklight: Ascension）》的独立动态配乐套件：包含可直接放入 `mods/` 与黑光 8.0 并排启用的**独立客户端动态切歌附属 Mod（`Blacklight-Dynamic-Music-Addon-1.0.0.jar`）**、开箱即用的 **8 槽位暗黑工业风原创资源包**（放入 `resourcepacks/` 即可启用），以及支持自定义音频与《虐杀原形 1》21 首曲目自动归类的一键规范化打包脚本。
 
 ---
 
@@ -15,12 +15,11 @@
    - **精准防误触发过滤**：自动排除玩家驯化的活体九头蛇、友方收编巢群与未通缉巡逻军方，避免错误触发追猎或 Boss 曲；
    - **节奏控制与唱片机让路**：日常探索曲之间默认保留 5 秒间隔，战斗/追猎/Boss 保持 0 间隔连贯衔接；播放 Minecraft 唱片机时自动淡出让路，结束后平滑恢复。
 
-### 2. 安装与启用原创配乐包
+### 2. 安装与启用（PCL 启动器适用）
 
-> **前置说明**：游戏内自动切歌依赖黑光 Mod 的动态配乐引擎（`feat/blacklight-music-director`，将作为独立小 PR 合并进主仓库；已搭载该引擎的试玩版/后续正式版可直接开箱使用）。
-
-1. 从本仓库 `dist/`（或 Releases）下载 **`Blacklight-DarkIndustrial-Placeholder-BGM.zip`**（4.24 MiB，100% 原创暗黑工业风，8/8 情境全覆盖），放进游戏目录的 `resourcepacks/`。
-2. 在游戏内 **选项 → 资源包** 启用它；输入 **`/blacklightmusic ui`** 打开可视化配乐控制台，确认顶部显示 **`8/8`**，可以一键试听 8 种情境、调音量/淡入淡出/曲间间隔，或切回「自动动态切曲」。
+1. **启用切歌引擎 Mod（`mods/`）**：从本仓库 `dist/`（或 Releases）下载 **`Blacklight-Dynamic-Music-Addon-1.0.0.jar`**（`51 KB`，纯客户端代码，兼容 Minecraft `1.21.1` / NeoForge `21.1.244+` 与黑光 `1.1-test.11` 至 `1.2.0` / 8.0），放入实例的 `mods/` 目录并在 PCL 的 Mod 管理中与黑光主 Mod **并排勾选**。
+2. **启用音乐资源包（`resourcepacks/`）**：从 `dist/`（或 Releases）下载 **`Blacklight-DarkIndustrial-Placeholder-BGM.zip`**（`4.24 MiB`，原创暗黑工业风，8/8 情境全覆盖），放入实例的 `resourcepacks/` 目录（不要放进 `mods/`）。
+3. 进游戏打开 **选项 → 资源包** 启用该资源包；输入 **`/blacklightmusic ui`** 打开可视化配乐控制台，确认顶部显示 **`8/8`**，即可一键试听 8 种情境、调节音量/淡入淡出/曲间间隔，或切回「自动动态切曲」。
 
 ### 3. 自定义本地音频打包指南
 如需将个人原创配乐或本地已拥有的音频打包为同格式资源包（支持 `.mp3 / .flac / .wav / .ogg / .m4a / .opus / .mp4 / .webm`）：
@@ -37,14 +36,20 @@
 
 ## 二、动态配乐协议与技术规格（Technical Specification）
 
-> **架构速览（Technical Summary）**：本仓库交付两类完全解耦的资产——(1) 面向 `BlacklightMusicDirector` 的标准外部音乐资源包（`pack_format: 34`，`supported_formats: [15, 48]`，命名空间 `blacklight`）；(2) 离线程序化合成器、自定义音频规范化打包器与自动化回归测试套件。**Mod 侧的 Java 播放状态机（13 文件，位于黑光主仓独立分支 `feat/blacklight-music-director`）不放入本仓库**，二者仅通过下方的 8 槽位 `SoundEvent` 协议契约对接。
+> **架构速览（Technical Summary）**：本仓库交付三类完全解耦的资产——(1) 独立客户端 NeoForge 1.21.1 附属 Mod（`addon/`，`modId="blacklight_music"`，包名 `io.blacklight.music`，与主 Mod `com.codex.blacklight.*` 零 JPMS 分裂包冲突）；(2) 标准外部音乐资源包（`pack_format: 34`，`supported_formats: [15, 48]`，命名空间 `blacklight`）；(3) 离线程序化合成器、自定义音频规范化打包器与自动化回归测试套件。附属 Mod 注册 `blacklight:music.*` 8 个空 `SoundEvent` 槽位并与外部资源包通过 `sounds.json` 协议契约对接。
 
 ### 1. 仓库结构
 
 ```text
 blacklight-dynamic-bgm/
+├── addon/                          # 独立动态切歌附属 Mod 源码（modId=blacklight_music，Java 21 + 16 项 JUnit 5 回归）
+│   ├── src/main/java/io/blacklight/music/  # BlacklightMusicAddonMod / Director / State / Bridge / Commands / Screen / Config
+│   ├── src/main/resources/         # neoforge.mods.toml、8 槽位空 sounds.json 桩、48 键中英双语 lang
+│   ├── src/test/java/io/blacklight/music/  # BlacklightMusicDirectorTest（含黑光 8.0 反射绑定与命名空间校验）
+│   └── build.py                    # 可移植 Java 21 编译、测试与打包脚本
 ├── dist/
-│   ├── Blacklight-DarkIndustrial-Placeholder-BGM.zip   # 4.24 MiB 100% 原创程序合成 8/8 槽位成品资源包
+│   ├── Blacklight-Dynamic-Music-Addon-1.0.0.jar        # 51 KB 客户端动态切歌附属 Mod（放 mods/，兼容黑光 8.0）
+│   ├── Blacklight-DarkIndustrial-Placeholder-BGM.zip   # 4.24 MiB 100% 原创程序合成 8/8 槽位成品资源包（放 resourcepacks/）
 │   └── SHA256SUMS.txt                                  # SHA-256 校验清单
 ├── generate_placeholder_pack.py    # 零版权纯 NumPy + FFmpeg 程序合成器（可完全离线复现 dist 成品）
 ├── build_ost_pack.py               # 本地自有音频一键规范化打包器（EBU R128 -15 LUFS / 44.1kHz Ogg）
@@ -108,12 +113,12 @@ python generate_placeholder_pack.py --output output/Blacklight-DarkIndustrial-Pl
 
 ### 4. 验证范围与已知边界
 - **已验证**：
+  - `Blacklight-Dynamic-Music-Addon-1.0.0.jar` 已针对最新封板《黑光进化 8.0》（`1.2.0.swarm.35`）+ NeoForge `21.1.268` 完成 Java 21 编译、全套 JUnit 5 回归 **`16/16 PASS`**（含 `DistrictZoneHud.currentZone()` / `ClientSwarmCommands.lastState()` 反射绑定与 `blacklight` 命名空间校验）及零 JPMS 分裂包校验；
   - `test_packer.py` 全部回归通过（6 项防误匹配 + 24 条曲目映射 + 子目录共享 Boss 端到端）；
-  - `verify_pack.py` 对 `dist/Blacklight-DarkIndustrial-Placeholder-BGM.zip` 的 `pack.mcmeta`、`sounds.json`、8/8 槽位覆盖与 Vorbis 流头校验全部通过；
-  - 主 Mod `feat/blacklight-music-director` 离线单测（15/15 + 14/14）已通过。
+  - `verify_pack.py` 对 `dist/Blacklight-DarkIndustrial-Placeholder-BGM.zip` 的 `pack.mcmeta`、`sounds.json`、8/8 槽位覆盖与 Vorbis 流头校验全部通过。
 - **明确未覆盖 / 边界**：
-  - 本资源包需配合包含 `BlacklightMusicDirector` 的黑光客户端版本才能自动切歌（在未合入动态配乐 PR 的旧版黑光里启用不会报错，但不会触发自动情境切曲）；
-  - 与最新《黑光 8.0》（`1.2.0`）正式合流后的 L3/L4 实机长时切歌听感验收，将在主仓提交独立「动态配乐引擎 PR」时补齐实测回执。
+  - 独立封装的 `Blacklight-Dynamic-Music-Addon-1.0.0.jar` 已完成 L1 单测/字节码链接与 L2 确定性打包校验，尚未在真机黑光 8.0 图形客户端中完成完整 8 情境实听（L4 实机听感验收待装入客户端核验）；
+  - 若未来黑光主仓库本身直接合入了动态配乐引擎，则勿再同时勾选本独立附属 Mod，避免重复注册同命名空间 `SoundEvent`。
 
 ---
 

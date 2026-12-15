@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0-only"
+
+[[mods]]
+modId="blacklight_music"
+version="1.0.0"
+displayName="Blacklight Dynamic Music Addon"
+description="8-slot situational dynamic soundtrack engine (/blacklightmusic ui) compatible with Blacklight: Ascension 1.1-test.11 through 1.2.0 (8.0)."
+
+[[dependencies.blacklight_music]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.244,)"
+side="CLIENT"
+
+[[dependencies.blacklight_music]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="CLIENT"
+
+[[dependencies.blacklight_music]]
+modId="blacklight"
+type="required"
+versionRange="[1.1-test.11,)"
+side="CLIENT"

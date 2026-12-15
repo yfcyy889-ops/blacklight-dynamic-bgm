@@ -1,0 +1,26 @@
+{
+  "music.menu": {
+    "sounds": []
+  },
+  "music.explore.city": {
+    "sounds": []
+  },
+  "music.explore.red_zone": {
+    "sounds": []
+  },
+  "music.stealth": {
+    "sounds": []
+  },
+  "music.hive": {
+    "sounds": []
+  },
+  "music.alert_chase": {
+    "sounds": []
+  },
+  "music.horde_war": {
+    "sounds": []
+  },
+  "music.boss.greene": {
+    "sounds": []
+  }
+}
